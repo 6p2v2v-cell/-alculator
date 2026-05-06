@@ -1,0 +1,192 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', 'Roboto', sans-serif;
+    }
+    
+    .calculator-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 20px 0;
+    }
+    
+    .calc {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 420px;
+        padding: 20px;
+        margin: 0 auto;
+    }
+    
+    .display {
+        background: #eaeaea;
+        border: 1px solid #d0d0d0;
+        border-radius: 6px;
+        padding: 12px;
+        margin-bottom: 15px;
+        text-align: right;
+        font-size: 1.4rem;
+        color: #535353;
+        overflow: hidden;
+        font-weight: bold;
+        min-height: 50px;
+    }
+    
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+    
+    button {
+        background: #ffffff;
+        color: #535353;
+        border: 1px solid #d0d0d0;
+        border-radius: 6px;
+        padding: 16px 12px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.1s;
+        font-weight: 500;
+        height: 60px; /* Фиксированная высота для всех кнопок */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    button:hover {
+        background: #f0f0f0;
+    }
+    
+    button:active {
+        background: #ffee96;
+        transform: scale(0.95);
+    }
+    
+    .operator {
+        background: #ffffff;
+        font-weight: 500;
+    }
+    
+    .function {
+        background: #ffffff;
+        font-weight: 500;
+    }
+    
+    .clear {
+        background: #ffffff;
+        font-weight: 500;
+    }
+    
+    .equals {
+        background: #FFDD2D;
+        color: #535353;
+        font-weight: bold;
+        grid-column: span 2;
+    }
+    
+    .equals:hover {
+        background: #ffd700;
+    }
+    
+    .equals:active {
+        background: #ffee96;
+    }
+    
+    @media (max-width: 480px) {
+        .calc {
+            padding: 15px;
+        }
+        
+        button {
+            padding: 12px 10px;
+            font-size: 1rem;
+            height: 50px;
+        }
+    }
+</style>
+
+<div class="calculator-container">
+    <div class="calc">
+        <div class="display" id="display">0</div>
+        
+        <div class="buttons">
+            <button class="clear" onclick="clearAll()">AC</button>
+            <button class="function" onclick="backspace()">⌫</button>
+            <button class="function" onclick="add('(')">(</button>
+            <button class="function" onclick="add(')')">)</button>
+            
+            <button class="function" onclick="add('Math.sin(')">sin</button>
+            <button class="function" onclick="add('Math.cos(')">cos</button>
+            <button class="function" onclick="add('Math.tan(')">tan</button>
+            <button class="operator" onclick="add('/')">÷</button>
+            
+            <button class="number" onclick="add('7')">7</button>
+            <button class="number" onclick="add('8')">8</button>
+            <button class="number" onclick="add('9')">9</button>
+            <button class="operator" onclick="add('*')">×</button>
+            
+            <button class="number" onclick="add('4')">4</button>
+            <button class="number" onclick="add('5')">5</button>
+            <button class="number" onclick="add('6')">6</button>
+            <button class="operator" onclick="add('-')">−</button>
+            
+            <button class="function" onclick="add('Math.sqrt(')">√</button>
+            <button class="number" onclick="add('1')">1</button>
+            <button class="number" onclick="add('2')">2</button>
+            <button class="number" onclick="add('3')">3</button>
+<button class="function" onclick="add('Math.PI')">π</button>
+            <button class="number" onclick="add('0')">0</button>
+            <button class="number" onclick="add('.')">.</button>
+            <button class="equals" onclick="calc()">=</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const out = document.getElementById('display');
+    let expr = '';
+
+    function add(v) {
+        expr += v;
+        out.textContent = expr;
+    }
+    
+    function clearAll() {
+        expr = '';
+        out.textContent = '0';
+    }
+    
+    function backspace() {
+        expr = expr.slice(0, -1) || '';
+        out.textContent = expr || '0';
+    }
+    
+    function calc() {
+        try {
+            const ready = expr
+                .replace(/÷/g, '/')
+                .replace(/×/g, '*')
+                .replace(/π/g, 'Math.PI')
+                .replace(/Math\.sin\(/g, 'Math.sin(')
+                .replace(/Math\.cos\(/g, 'Math.cos(')
+                .replace(/Math\.tan\(/g, 'Math.tan(')
+                .replace(/Math\.sqrt\(/g, 'Math.sqrt(');
+                
+            const res = eval(ready);
+            out.textContent = Number.isInteger(res) ? res : parseFloat(res.toFixed(10));
+            expr = res.toString();
+        } catch (e) {
+            out.textContent = 'Ошибка';
+            setTimeout(() => {
+                out.textContent = '0';
+                expr = '';
+            }, 1500);
+        }
+    }
+</script>
